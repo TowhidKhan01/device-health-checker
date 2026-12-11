@@ -1,0 +1,127 @@
+{
+  "computer_name": "HOB-DT-004",
+  "user": "sample.user",
+  "os": "Windows (sample data)",
+  "timestamp": "2026-12-09T21:41:42",
+  "tool_version": "0.1.0",
+  "score": 88,
+  "rating": "Healthy",
+  "results": [
+    {
+      "name": "Free disk space",
+      "category": "Storage",
+      "status": "PASS",
+      "value": "42% free (100 GB of 237 GB on C:\\)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Memory use",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "55% used (8.8 GB of 16.0 GB)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "CPU load",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "12% used",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Days since restart",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "1.5 days",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Antivirus (Defender)",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Real-time protection on; definitions 0 days old",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Firewall",
+      "category": "Security",
+      "status": "PASS",
+      "value": "On for all profiles",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Windows updates",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Last update installed 5 days ago",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Disk encryption (BitLocker)",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Protection On",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Windows version",
+      "category": "Security",
+      "status": "FAIL",
+      "value": "Windows 10 Pro (build 19045)",
+      "message": "Needs attention.",
+      "fix": "Plan an upgrade to Windows 11.",
+      "weight": 2
+    },
+    {
+      "name": "Internet & DNS",
+      "category": "Network",
+      "status": "PASS",
+      "value": "Connected, DNS working",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Latency",
+      "category": "Network",
+      "status": "PASS",
+      "value": "18 ms",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Battery health",
+      "category": "Hardware",
+      "status": "SKIP",
+      "value": "n/a",
+      "message": "Not applicable.",
+      "fix": "",
+      "weight": 1
+    }
+  ],
+  "top_fixes": [
+    {
+      "name": "Windows version",
+      "status": "FAIL",
+      "fix": "Plan an upgrade to Windows 11."
+    }
+  ],
+  "fixes_applied": []
+}

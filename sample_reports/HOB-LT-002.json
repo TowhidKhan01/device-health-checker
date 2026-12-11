@@ -1,0 +1,127 @@
+{
+  "computer_name": "HOB-LT-002",
+  "user": "sample.user",
+  "os": "Windows (sample data)",
+  "timestamp": "2026-12-10T21:41:42",
+  "tool_version": "0.1.0",
+  "score": 97,
+  "rating": "Healthy",
+  "results": [
+    {
+      "name": "Free disk space",
+      "category": "Storage",
+      "status": "PASS",
+      "value": "42% free (100 GB of 237 GB on C:\\)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Memory use",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "55% used (8.8 GB of 16.0 GB)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "CPU load",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "12% used",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Days since restart",
+      "category": "Performance",
+      "status": "WARN",
+      "value": "9.2 days",
+      "message": "Needs attention.",
+      "fix": "Restart the PC to finish updates and free up memory.",
+      "weight": 1
+    },
+    {
+      "name": "Antivirus (Defender)",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Real-time protection on; definitions 0 days old",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Firewall",
+      "category": "Security",
+      "status": "PASS",
+      "value": "On for all profiles",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Windows updates",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Last update installed 5 days ago",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Disk encryption (BitLocker)",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Protection On",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Windows version",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Windows 11 Pro (build 26100)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Internet & DNS",
+      "category": "Network",
+      "status": "PASS",
+      "value": "Connected, DNS working",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Latency",
+      "category": "Network",
+      "status": "PASS",
+      "value": "18 ms",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Battery health",
+      "category": "Hardware",
+      "status": "PASS",
+      "value": "88% of original capacity",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    }
+  ],
+  "top_fixes": [
+    {
+      "name": "Days since restart",
+      "status": "WARN",
+      "fix": "Restart the PC to finish updates and free up memory."
+    }
+  ],
+  "fixes_applied": []
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Device Health Report: {{ report.computer_name }}</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2933; margin: 32px; max-width: 980px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: #52606d; font-size: 13px; margin-bottom: 20px; }
+  .score { display: inline-block; padding: 14px 22px; border-radius: 8px; color: #fff; margin-bottom: 20px; }
+  .score b { font-size: 30px; display: block; }
+  .Healthy { background: #2f855a; } .Needs { background: #b7791f; } .Action { background: #c53030; } .No { background: #718096; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px; }
+  th { text-align: left; background: #f0f4f8; padding: 8px; border-bottom: 2px solid #d9e2ec; }
+  td { padding: 8px; border-bottom: 1px solid #e4e7eb; vertical-align: top; }
+  .status { font-weight: 600; text-align: center; width: 64px; border-radius: 4px; }
+  .PASS { color: #2f855a; } .WARN { color: #b7791f; } .FAIL { color: #c53030; } .SKIP { color: #7b8794; } .ERROR { color: #805ad5; }
+  h2 { font-size: 16px; margin: 24px 0 8px; }
+  ol li { margin-bottom: 6px; }
+  .footer { color: #7b8794; font-size: 12px; margin-top: 32px; }
+  @media print { body { margin: 12mm; } }
+</style>
+</head>
+<body>
+  <h1>Device Health Report</h1>
+  <div class="meta">
+    <b>{{ report.computer_name }}</b> · user {{ report.user }} · {{ report.os }}<br>
+    Checked {{ report.timestamp.replace("T", " ") }}
+  </div>
+
+  <div class="score {{ report.rating.split()[0] }}">
+    Health score <b>{{ report.score if report.score is not none else "n/a" }}/100</b>{{ report.rating }}
+  </div>
+
+  <h2>Fixes to do</h2>
+  {% if report.top_fixes %}
+  <ol>
+    {% for f in report.top_fixes %}
+    <li><span class="{{ f.status }}"><b>{{ f.name }}</b> ({{ f.status }})</span>: {{ f.fix }}</li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="PASS">Nothing to fix.</p>
+  {% endif %}
+
+  <h2>All checks</h2>
+  <table>
+    <tr><th>Category</th><th>Check</th><th>Status</th><th>Found</th><th>What it means</th></tr>
+    {% for r in report.results %}
+    <tr>
+      <td>{{ r.category }}</td>
+      <td>{{ r.name }}</td>
+      <td class="status {{ r.status }}">{{ r.status }}</td>
+      <td>{{ r.value }}</td>
+      <td>{{ r.message }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if report.fixes_applied %}
+  <h2>Fixes applied during this run</h2>
+  <ul>
+    {% for a in report.fixes_applied %}<li>{{ a.action }}: {{ a.result }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="footer">Device Health Checker v{{ report.tool_version }} · read-only check, nothing was changed unless listed above.</div>
+</body>
+</html>

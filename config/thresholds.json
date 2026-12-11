@@ -1,0 +1,16 @@
+{
+  "disk_free_percent":       { "warn": 15,  "fail": 5   },
+  "memory_used_percent":     { "warn": 80,  "fail": 95  },
+  "cpu_used_percent":        { "warn": 80,  "fail": 95  },
+  "days_since_restart":      { "warn": 7,   "fail": 14  },
+  "defender_definition_days":{ "warn": 3 },
+  "days_since_update":       { "warn": 30,  "fail": 60  },
+  "latency_ms":              { "warn": 100, "fail": 300 },
+  "battery_health_percent":  { "warn": 70,  "fail": 50  },
+  "network": {
+    "dns_test_name": "www.microsoft.com",
+    "test_ip": "1.1.1.1",
+    "test_port": 443,
+    "timeout_seconds": 3
+  }
+}

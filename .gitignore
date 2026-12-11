@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Reports created when the tool runs (sample_reports/ is kept)
+reports/
+fleet.html

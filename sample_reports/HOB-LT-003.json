@@ -1,0 +1,142 @@
+{
+  "computer_name": "HOB-LT-003",
+  "user": "sample.user",
+  "os": "Windows (sample data)",
+  "timestamp": "2026-12-11T21:41:42",
+  "tool_version": "0.1.0",
+  "score": 59,
+  "rating": "Action required",
+  "results": [
+    {
+      "name": "Free disk space",
+      "category": "Storage",
+      "status": "FAIL",
+      "value": "3% free (7 GB of 237 GB on C:\\)",
+      "message": "Needs attention.",
+      "fix": "Run Disk Cleanup, clear temp files and move large files to OneDrive.",
+      "weight": 1
+    },
+    {
+      "name": "Memory use",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "55% used (8.8 GB of 16.0 GB)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "CPU load",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "12% used",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Days since restart",
+      "category": "Performance",
+      "status": "PASS",
+      "value": "1.5 days",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Antivirus (Defender)",
+      "category": "Security",
+      "status": "FAIL",
+      "value": "Real-time protection OFF; definitions 21 days old",
+      "message": "Needs attention.",
+      "fix": "Turn on real-time protection / update definitions.",
+      "weight": 2
+    },
+    {
+      "name": "Firewall",
+      "category": "Security",
+      "status": "FAIL",
+      "value": "OFF for: Public",
+      "message": "Needs attention.",
+      "fix": "Turn the firewall back on for that profile.",
+      "weight": 2
+    },
+    {
+      "name": "Windows updates",
+      "category": "Security",
+      "status": "FAIL",
+      "value": "Last update installed 74 days ago",
+      "message": "Needs attention.",
+      "fix": "Run Windows Update, install everything and restart.",
+      "weight": 2
+    },
+    {
+      "name": "Disk encryption (BitLocker)",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Protection On",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Windows version",
+      "category": "Security",
+      "status": "PASS",
+      "value": "Windows 11 Pro (build 26100)",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 2
+    },
+    {
+      "name": "Internet & DNS",
+      "category": "Network",
+      "status": "PASS",
+      "value": "Connected, DNS working",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Latency",
+      "category": "Network",
+      "status": "PASS",
+      "value": "18 ms",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    },
+    {
+      "name": "Battery health",
+      "category": "Hardware",
+      "status": "PASS",
+      "value": "88% of original capacity",
+      "message": "Looks fine.",
+      "fix": "",
+      "weight": 1
+    }
+  ],
+  "top_fixes": [
+    {
+      "name": "Free disk space",
+      "status": "FAIL",
+      "fix": "Run Disk Cleanup, clear temp files and move large files to OneDrive."
+    },
+    {
+      "name": "Antivirus (Defender)",
+      "status": "FAIL",
+      "fix": "Turn on real-time protection / update definitions."
+    },
+    {
+      "name": "Firewall",
+      "status": "FAIL",
+      "fix": "Turn the firewall back on for that profile."
+    },
+    {
+      "name": "Windows updates",
+      "status": "FAIL",
+      "fix": "Run Windows Update, install everything and restart."
+    }
+  ],
+  "fixes_applied": []
+}
