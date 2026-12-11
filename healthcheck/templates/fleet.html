@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fleet Health Dashboard</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2933; margin: 32px; max-width: 1080px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  .cards { display: flex; gap: 14px; margin-bottom: 24px; }
+  .card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 12px 18px; min-width: 150px; }
+  .card span { color: #52606d; font-size: 12px; text-transform: uppercase; }
+  .card b { display: block; font-size: 26px; }
+  h2 { font-size: 16px; margin: 24px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; background: #f0f4f8; padding: 8px; border-bottom: 2px solid #d9e2ec; }
+  td { padding: 8px; border-bottom: 1px solid #e4e7eb; vertical-align: top; }
+  .bar { height: 10px; border-radius: 5px; background: #e4e7eb; width: 120px; display: inline-block; vertical-align: middle; }
+  .bar i { display: block; height: 10px; border-radius: 5px; }
+  .Healthy { color: #2f855a; } .Needs { color: #b7791f; } .Action { color: #c53030; }
+  .bg-Healthy { background: #2f855a; } .bg-Needs { background: #b7791f; } .bg-Action { background: #c53030; }
+  .FAIL { color: #c53030; font-weight: 600; } .WARN { color: #b7791f; }
+  .nowrap { white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+</style>
+</head>
+<body>
+  <h1>Fleet Health Dashboard</h1>
+  <div class="cards">
+    <div class="card"><span>PCs</span><b>{{ fleet.pc_count }}</b></div>
+    <div class="card"><span>Average score</span><b>{{ fleet.average_score if fleet.average_score is not none else "n/a" }}</b></div>
+    <div class="card"><span>Action required</span><b class="Action">{{ fleet.pcs | selectattr("rating", "equalto", "Action required") | list | length }}</b></div>
+    <div class="card"><span>Needs attention</span><b class="Needs">{{ fleet.pcs | selectattr("rating", "equalto", "Needs attention") | list | length }}</b></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>PCs, worst first</h2>
+      <table>
+        <tr><th>Computer</th><th>Score</th><th>Rating</th><th>Problems</th><th>Checked</th></tr>
+        {% for pc in fleet.pcs %}
+        {% set colour = pc.rating.split()[0] %}
+        <tr>
+          <td class="nowrap"><b>{{ pc.computer_name }}</b></td>
+          <td class="nowrap">
+            <span class="bar"><i class="bg-{{ colour }}" style="width: {{ pc.score or 0 }}%"></i></span>
+            {{ pc.score if pc.score is not none else "n/a" }}
+          </td>
+          <td class="{{ colour }}">{{ pc.rating }}</td>
+          <td>
+            {% for r in pc.results if r.status in ("FAIL", "WARN") %}<span class="{{ r.status }}">{{ r.name }}</span>{% if not loop.last %}, {% endif %}{% endfor %}
+          </td>
+          <td class="nowrap">{{ pc.timestamp[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div>
+      <h2>Most common problems</h2>
+      <table>
+        <tr><th>Check</th><th>PCs failing</th><th>PCs warning</th></tr>
+        {% for p in fleet.problems %}
+        <tr><td>{{ p.check }}</td><td class="FAIL">{{ p.fail }}</td><td class="WARN">{{ p.warn }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>

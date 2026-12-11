@@ -8,4 +8,5 @@ __pycache__/
 
 # Reports created when the tool runs (sample_reports/ is kept)
 reports/
-fleet.html
+# Only the fleet.html the tool creates in the project folder, not the template in healthcheck/templates/
+/fleet.html
